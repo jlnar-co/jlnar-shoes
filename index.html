@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLNAR SHOES | جلنار للأحذية</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f5f6f3;
+  color: #123d32;
+}
+
+header {
+  background: linear-gradient(135deg, #09291f, #19533e);
+  color: white;
+  padding: 40px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 38px;
+  letter-spacing: 3px;
+  margin: 0;
+  color: #e5c477;
+}
+
+header h2 {
+  margin-bottom: 10px;
+}
+
+.wholesale {
+  display: inline-block;
+  background: #e5c477;
+  color: #123d32;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+nav {
+  background: white;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 10px #0001;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+nav button {
+  background: #123d32;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+
+nav button:hover {
+  background: #287153;
+}
+
+nav button.active {
+  background: #e5c477;
+  color: #123d32;
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.hero h2 {
+  font-size: 28px;
+}
+
+.search {
+  width: 90%;
+  max-width: 500px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.product {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #0001;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  background: #f0f0ed;
+}
+
+.product h3 {
+  font-size: 21px;
+  margin: 15px 0 10px;
+}
+
+.product p {
+  margin: 8px;
+  color: #555;
+}
+
+.product .price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #176b47;
+}
+
+.product .carton-price {
+  color: #123d32;
+  font-weight: bold;
+}
+
+.color-options {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+
+.color-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  transition: 0.2s;
+}
+
+.color-btn:hover {
+  transform: scale(1.12);
+}
+
+.color-btn.active {
+  outline: 2px solid #123d32;
+  outline-offset: 4px;
+}
+
+.product .color-name {
+  font-weight: bold;
+  color: #123d32;
+}
+
+.add-btn {
+  background: #123d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  margin-top: 12px;
+  width: 90%;
+  font-size: 15px;
+}
+
+.add-btn:hover {
+  background: #287153;
+}
+
+.cart {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 45px;
+  box-shadow: 0 4px 15px #0001;
+  scroll-margin-top: 150px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-item img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #f5f5f5;
+}
+
+.cart-details {
+  flex: 1;
+  min-width: 140px;
+}
+
+.cart-details p {
+  margin: 6px 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls button {
+  background: #123d32;
+  color: white;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 6px;
+}
+
+.controls .remove {
+  background: #b83d3d;
+}
+
+.total {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.customer input,
+.customer textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.checkout {
+  width: 100%;
+  background: #168c48;
+  color: white;
+  border: none;
+  padding: 17px;
+  border-radius: 10px;
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+.clear-btn {
+  background: #eee;
+  color: #a22;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+#toast {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #123d32;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  z-index: 999;
+  text-align: center;
+  width: max-content;
+  max-width: 90%;
+}
+
+footer {
+  background: #123d32;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 45px;
+}
+
+footer h2 {
+  color: #e5c477;
+}
+
+@media (max-width: 600px) {
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  .hero h2 {
+    font-size: 22px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product img {
+    height: 165px;
+  }
+
+  .product h3 {
+    font-size: 16px;
+  }
+
+  .product p {
+    font-size: 12px;
+  }
+
+  .product .price {
+    font-size: 18px;
+  }
+
+  .add-btn {
+    font-size: 12px;
+    padding: 12px 5px;
+  }
+
+  .color-btn {
+    width: 25px;
+    height: 25px;
+  }
+
+  nav button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .cart {
+    padding: 15px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <h1>JLNAR SHOES</h1>
+
+  <h2>جلنار للأحذية</h2>
+
+  <p>شركة القوجة للصناعة و التجارة</p>
+
+  <span class="wholesale">
+    المبيع جملة فقط
+  </span>
+
+</header>
+
+<nav>
+
+  <button class="category active"
+    onclick="filterProducts('الكل', this)">
+    جميع المنتجات
+  </button>
+
+  <button class="category"
+    onclick="filterProducts('نسائي', this)">
+    نسائي
+  </button>
+
+  <button class="category"
+    onclick="filterProducts('رجالي', this)">
+    رجالي
+  </button>
+
+  <button class="category"
+    onclick="filterProducts('شبابي', this)">
+    شبابي
+  </button>
+
+  <button class="category"
+    onclick="filterProducts('بناتي', this)">
+    بناتي
+  </button>
+
+  <button class="category"
+    onclick="filterProducts('أطفال', this)">
+    أطفال
+  </button>
+
+  <button onclick="document.getElementById('cart').scrollIntoView()">
+    🛒 السلة (<span id="cartCount">0</span>)
+  </button>
+
+</nav>
+
+<section class="hero">
+
+  <h2>أهلاً وسهلاً بكم في متجر جلنار</h2>
+
+  <p>تشكيلة مميزة من أحدث موديلات الأحذية بأسعار الجملة</p>
+
+  <input
+    type="search"
+    class="search"
+    id="search"
+    placeholder="ابحث عن اسم الموديل..."
+    oninput="renderProducts()"
+  >
+
+</section>
+
+<div class="container">
+
+  <h2>أحدث الموديلات</h2>
+
+  <div class="products" id="products"></div>
+
+  <section class="cart" id="cart">
+
+    <h2>🛒 سلة المشتريات</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total" id="total">
+      الإجمالي: 0 $
+    </div>
+
+    <p id="cartSummary"></p>
+
+    <button class="clear-btn" onclick="clearCart()">
+      إفراغ السلة
+    </button>
+
+    <div class="customer">
+
+      <h3>معلومات التاجر</h3>
+
+      <input
+        id="customerName"
+        placeholder="اسم التاجر أو المحل"
+      >
+
+      <input
+        type="tel"
+        id="customerPhone"
+        placeholder="رقم الهاتف"
+      >
+
+      <input
+        id="customerCity"
+        placeholder="المحافظة والعنوان"
+      >
+
+      <textarea
+        id="customerNotes"
+        placeholder="ملاحظات إضافية على الطلبية"
+        rows="3"
+      ></textarea>
+
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+      إرسال الطلبية عبر واتساب
+    </button>
+
+  </section>
+
+</div>
+
+<div id="toast"></div>
+
+<footer>
+
+  <h2>JLNAR SHOES</h2>
+
+  <p>شركة جلنار للأحذية</p>
+
+  <p>شركة القوجة للصناعة و التجارة</p>
+
+  <p>المبيع جملة فقط</p>
+
+  <p>© 2026 جميع الحقوق محفوظة</p>
+
+</footer>
+
+<script>
+
+// =====================================
+// رقم واتساب الشركة مع رمز الدولة
+// بدون إشارة + أو أصفار البداية
+// =====================================
+
+const whatsappNumber = "963933420271";
+
+// عملة الأسعار
+
+const currency = "$";
+
+// =====================================
+// بيانات المنتجات
+// الأسعار والألوان والقياسات تجريبية
+// السعر للجوز الواحد
+// =====================================
+
+const products = [
+
+  {
+    id: 1,
+    name: "كروكس",
+    category: "نسائي",
+    material: "EVA",
+    price: 4.375,
+    pack: 8,
+    sizes: "37 - 40",
+    colors: [
+
+{
+      name: "أسود أبيض",
+      hex: "linear-gradient(90deg, #222222 50%, #FFFFFF 50%)",
+      image: "images/crocs-kids-black-white n.jpeg"
+    },
+    {
+      name: "أسود بيج",
+      hex: "linear-gradient(90deg, #222222 50%, #D8C3A5 50%)",
+      image: "images/crocs-kids-black-beige n.jpeg"
+    },
+    {
+      name: "أسود رمادي",
+      hex: "linear-gradient(90deg, #222222 50%, #808080 50%)",
+      image: "images/crocs-kids-black-gray n.jpeg"
+    },
+    {
+      name: "أبيض أسود",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #222222 50%)",
+      image: "images/crocs-kids-white-black n.jpeg"
+    },
+    {
+      name: "أبيض بيج",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #D8C3A5 50%)",
+      image: "images/crocs-kids-white-beige n.jpeg"
+    },
+    {
+      name: "أبيض رمادي",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #808080 50%)",
+      image: "images/crocs-kids-white-gray n.jpeg"
+    }
+
+    ]
+  },
+
+  {
+    id: 2,
+    name: "بوما",
+    category: "نسائي",
+    material: "EVA",
+    price: 3,
+    pack: 8,
+    sizes: "37 - 40",
+
+    colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/poma (1).jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/poma (2).jpeg"
+    },
+    {
+      name: "أبيض",
+      hex: "#FFFFFF",
+      image: "images/poma (3).jpeg"
+    },
+  ]
+},
+
+  {
+    id: 3,
+    name: "تولين أكسسوارة",
+    category: "نسائي",
+    material: "EVA",
+    price: 3.75,
+    pack: 8,
+    sizes: "36 - 40",
+
+    colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/toolen (1).jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/toolen (2).jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/toolen (3).jpeg"
+    }
+  ]
+},
+
+  {
+    id: 4,
+    name: "كروكس",
+    category: "رجالي",
+    material: "EVA",
+    price: 3.5,
+    pack: 8,
+    sizes: "41 - 45",
+
+    colors: [
+
+ {
+      name: "أسود أبيض",
+      hex: "linear-gradient(90deg, #222222 50%, #FFFFFF 50%)",
+      image: "images/crocs-kids-black-white.jpeg"
+    },
+    {
+      name: "أسود بيج",
+      hex: "linear-gradient(90deg, #222222 50%, #D8C3A5 50%)",
+      image: "images/crocs-kids-black-beige.jpeg"
+    },
+    {
+      name: "أسود رمادي",
+      hex: "linear-gradient(90deg, #222222 50%, #808080 50%)",
+      image: "images/crocs-kids-black-gray.jpeg"
+    },
+    {
+      name: "أبيض أسود",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #222222 50%)",
+      image: "images/crocs-kids-white-black.jpeg"
+    },
+    {
+      name: "أبيض بيج",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #D8C3A5 50%)",
+      image: "images/crocs-kids-white-beige.jpeg"
+    },
+    {
+      name: "أبيض رمادي",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #808080 50%)",
+      image: "images/crocs-kids-white-gray.jpeg"
+    }
+
+    ]
+  },
+
+  {
+    id: 5,
+    name: "هاندا",
+    category: "بناتي",
+    material: "EVA",
+    price: 3.125,
+    pack: 8,
+    sizes: "31 - 36",
+
+    colors: [
+
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/handa b 1.jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/handa b 2.jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/handa b 3.jpeg"
+    }
+  ]
+},
+,{
+  id: 6,
+  name: "يلدز",
+  category: "رجالي",
+  material: "EVA",
+  price: 3.5,
+  pack: 8,
+  sizes: "41 - 45",
+
+  colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/yalds.jpeg"
+    },
+    {
+      name: "أسود بيج",
+      hex: "linear-gradient(90deg, #222222 50%, #D8C3A5 50%)",
+      image: "images/yalds.jpeg"
+    },
+    {
+      name: "أسود فضي",
+      hex: "linear-gradient(90deg, #222222 50%, #C0C0C0 50%)",
+      image: "images/yalds.jpeg"
+    },
+    {
+      name: "أسود أزرق",
+      hex: "linear-gradient(90deg, #222222 50%, #1565C0 50%)",
+      image: "images/yalds.jpeg"
+    }
+  ]
+},
+   {
+  id: 7,
+  name: "ماكس",
+  category: "رجالي",
+  material: "EVA",
+  price: 5.25,
+  pack: 8,
+  sizes: "41 - 45",
+
+  colors: [
+    {
+      name: "أسود أورانج",
+      hex: "linear-gradient(90deg, #222222 50%, #FF9800 50%)",
+      image: "images/max-orange.jpeg"
+    },
+    {
+      name: "أسود فضي",
+      hex: "linear-gradient(90deg, #222222 50%, #C0C0C0 50%)",
+      image: "images/max-silver.jpeg"
+    },
+    {
+      name: "أسود أبيض",
+      hex: "linear-gradient(90deg, #222222 50%, #FFFFFF 50%)",
+      image: "images/max-white.jpeg"
+    },
+    {
+      name: "أسود رمادي",
+      hex: "linear-gradient(90deg, #222222 50%, #808080 50%)",
+      image: "images/max-gray.jpeg"
+    },
+    {
+      name: "أبيض أورانج",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #FF9800 50%)",
+      image: "images/max-white-orange.jpeg"
+    },
+    {
+      name: "أبيض فضي",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #C0C0C0 50%)",
+      image: "images/max-white-silver.jpeg"
+    },
+    {
+      name: "أبيض أسود",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #222222 50%)",
+      image: "images/max-white-black.jpeg"
+    },
+    {
+      name: "أبيض بيج",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #D8C3A5 50%)",
+      image: "images/max-white-beige.jpeg"
+    },
+    {
+      name: "بيج أورانج",
+      hex: "linear-gradient(90deg, #D8C3A5 50%, #FF9800 50%)",
+      image: "images/max-beige-orange.jpeg"
+    }
+  ]
+},
+    {
+  id: 8,
+  name: "أديسون",
+  category: "رجالي",
+  material: "EVA",
+  price: 2.5,
+  pack: 8,
+  sizes: "41 - 45",
+
+  colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/edison-black.jpeg"
+    },
+    {
+      name: "أبيض",
+      hex: "#FFFFFF",
+      image: "images/edison-white.jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/edison-beige.jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/edison-gray.jpeg"
+    }
+  ]
+},
+  {
+  id: 9,
+  name: "نايك",
+  category: "رجالي",
+  material: "EVA",
+  price: 2.75,
+  pack: 8,
+  sizes: "41 - 45",
+
+  colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/nike-black.jpeg"
+    },
+    {
+      name: "أبيض",
+      hex: "#FFFFFF",
+      image: "images/nike-white.jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/nike-beige.jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/nike-gray.jpeg"
+    }
+  ]
+},
+  {
+  id: 10,
+  name: "تولين دبدوب",
+  category: "نسائي",
+  material: "EVA",
+  price: 3.75,
+  pack: 8,
+  sizes: "36 - 40",
+
+  colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/toolen d (1).jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/toolen d (2).jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/toolen d (3).jpeg"
+    }
+  ]
+},
+   {
+  id: 11,
+  name: "زارا",
+  category: "رجالي",
+  material: "EVA",
+  price: 3.125,
+  pack: 8,
+  sizes: "41 - 45",
+
+  colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/zara-black.jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/zara-beige.jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/zara-gray.jpeg"
+    }
+  ]
+},
+  {
+  id: 12,
+  name: "بالاسيد",
+  category: "رجالي",
+  material: "EVA",
+  price: 2.75,
+  pack: 8,
+  sizes: "41 - 45",
+
+  colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/palaside-black.jpeg"
+    },
+    {
+      name: "أبيض",
+      hex: "#FFFFFF",
+      image: "images/palaside-beige.jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/palaside-gray.jpeg"
+    }
+  ]
+},
+{
+  id: 13,
+  name: "بالاسيد شبابي",
+  category: "شبابي",
+  material: "EVA",
+  price: 2.5625,
+  pack: 8,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images//palaside-black.jpeg"
+    },
+    {
+      name: "أبيض",
+      hex: "#FFFFFF",
+      image: "images/palaside-beige.jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/palaside-gray.jpeg"
+    }
+  ]
+},
+   {
+  id: 14,
+  name: "كروكس شبابي",
+  category: "شبابي",
+  material: "EVA",
+  price: 3.25,
+  pack: 8,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود أبيض",
+      hex: "linear-gradient(90deg, #222222 50%, #FFFFFF 50%)",
+      image: "images/crocs-kids-black-white.jpeg"
+    },
+    {
+      name: "أسود بيج",
+      hex: "linear-gradient(90deg, #222222 50%, #D8C3A5 50%)",
+      image: "images/crocs-kids-black-beige.jpeg"
+    },
+    {
+      name: "أسود رمادي",
+      hex: "linear-gradient(90deg, #222222 50%, #808080 50%)",
+      image: "images/crocs-kids-black-gray.jpeg"
+    },
+    {
+      name: "أبيض أسود",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #222222 50%)",
+      image: "images/crocs-kids-white-black.jpeg"
+    },
+    {
+      name: "أبيض بيج",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #D8C3A5 50%)",
+      image: "images/crocs-kids-white-beige.jpeg"
+    },
+    {
+      name: "أبيض رمادي",
+      hex: "linear-gradient(90deg, #FFFFFF 50%, #808080 50%)",
+      image: "images/crocs-kids-white-gray.jpeg"
+    }
+  ]
+},
+   {
+  id: 16,
+  name: "هاندا",
+  category: "نسائي",
+  material: "EVA",
+  price: 3.625,
+  pack: 8,
+  sizes: "37 - 40",
+  colors: [
+
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/handa-women-black.jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/handa-women-beige.jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/handa-women-gray.jpeg"
+    }
+  ]
+},
+   {
+  id: 17,
+  name: "نازلي",
+  category: "نسائي",
+  material: "EVA",
+  price: 3.25,
+  pack: 8,
+  sizes: "37 - 40",
+  colors: [
+
+    {
+      name: "أسود",
+      hex: "#222222",
+      image: "images/nazli-black.jpeg"
+    },
+    {
+      name: "بيج",
+      hex: "#D8C3A5",
+      image: "images/nazli-beige.jpeg"
+    },
+    {
+      name: "رمادي",
+      hex: "#808080",
+      image: "images/nazli-gray.jpeg"
+    },
+    {
+      name: "أبيض",
+      hex: "#FFFFFF",
+      image: "images/nazli-white.jpeg"
+    }
+  ]
+},
+{
+  id: 18,
+  name: "دايموند",
+  category: "أطفال",
+  material: "EVA",
+  price: 2.208,
+  pack: 12,
+  sizes: "25 - 30",
+
+  colors: [
+    {
+      name: "أبيض أسود بيج",
+      hex: "linear-gradient(90deg, #FFFFFF 33.33%, #222222 33.33%, #222222 66.66%, #D8C3A5 66.66%)",
+      image: "images/diamond.jpeg"
+    }
+  ]
+},
+{
+  id: 19,
+  name: "دايموند",
+  category: "بناتي",
+  material: "EVA",
+  price: 2.4583,
+  pack: 12,
+  sizes: "31 - 36",
+
+  colors: [
+    {
+      name: "أبيض أسود بيج",
+      hex: "linear-gradient(90deg, #FFFFFF 33.33%, #222222 33.33%, #222222 66.66%, #D8C3A5 66.66%)",
+      image: "images/diamond-girls-31-36.jpeg"
+    }
+  ]
+},
+{
+  id: 20,
+  name: "دايموند صبياني",
+  category: "شبابي",
+  material: "EVA",
+  price: 2.4583,
+  pack: 12,
+  sizes: "31 - 36",
+
+  colors: [
+    {
+      name: "أبيض أسود بيج",
+      hex: "linear-gradient(90deg, #FFFFFF 33.33%, #222222 33.33%, #222222 66.66%, #D8C3A5 66.66%)",
+      image: "images/diamond-youth-31-36.jpeg"
+    }
+  ]
+},
+{
+  id: 21,
+  name: "نانسي",
+  category: "نسائي",
+  material: "PVC",
+  price: 1.5833,
+  pack: 12,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود كحلي عسلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #C49A6C 66.66%)",
+      image: "images/nancy1.jpeg"
+    },
+    {
+      name: "أسود برغندي شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #800020 33.33%, #800020 66.66%, #5C3317 66.66%)",
+      image: "images/nancy2.jpeg"
+    },
+    {
+      name: "أسود خمري كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #1E3A8A 66.66%)",
+      image: "images/nancy3.jpeg"
+    },
+    {
+      name: "أسود خمري بيج",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #D8C3A5 66.66%)",
+      image: "images/nancy4.jpeg"
+    },
+    {
+      name: "أسود شوكو كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #5C3317 33.33%, #5C3317 66.66%, #1E3A8A 66.66%)",
+      image: "images/nancy5.jpeg"
+    },
+    {
+      name: "أسود عسلي بيج ",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #5C3317 66.66%)",
+      image: "images/nancy6.jpeg"
+    }
+  ]
+},
+{
+  id: 22,
+  name: "سيلين",
+  category: "نسائي",
+  material: "PVC",
+  price: 1.5,
+  pack: 12,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود بيج برغندي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #D8C3A5 33.33%, #D8C3A5 66.66%, #800020 66.66%)",
+      image: "images/celine1.jpeg"
+    },
+    {
+      name: "أسود شوكو عسلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #5C3317 33.33%, #5C3317 66.66%, #C49A6C 66.66%)",
+      image: "images/celine2.jpeg"
+    },
+    {
+      name: "أسود كحلي شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #5C3317 66.66%)",
+      image: "images/celine3.jpeg"
+    },
+    {
+      name: "أسود بيج عسلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #D8C3A5 33.33%, #D8C3A5 66.66%, #C49A6C 66.66%)",
+      image: "images/celine4.jpeg"
+    },
+    {
+      name: "أسود بيج خمري",
+      hex: "linear-gradient(90deg, #222222 33.33%, #D8C3A5 33.33%, #D8C3A5 66.66%, #7B1E3A 66.66%)",
+      image: "images/celine5.jpeg"
+    }
+  ]
+},
+{
+  id: 23,
+  name: "لورا ألماس",
+  category: "نسائي",
+  material: "PVC",
+  price: 1.5,
+  pack: 12,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود شوكو عسلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #5C3317 33.33%, #5C3317 66.66%, #C49A6C 66.66%)",
+      image: "images/lora1.jpeg"
+    },
+    {
+      name: "أسود بيج خمري",
+      hex: "linear-gradient(90deg, #222222 33.33%, #D8C3A5 33.33%, #D8C3A5 66.66%, #7B1E3A 66.66%)",
+      image: "images/lora2.jpeg"
+    },
+    {
+      name: "أسود بيج برغندي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #D8C3A5 33.33%, #D8C3A5 66.66%, #800020 66.66%)",
+      image: "images/lora3.jpeg"
+    },
+    {
+      name: "أسود كحلي شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #5C3317 66.66%)",
+      image: "images/lora4.jpeg"
+    }
+  ]
+},
+{
+  id: 24,
+  name: "نانسي ببيونة",
+  category: "نسائي",
+  material: "PVC",
+  price: 1.583,
+  pack: 12,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود بيج برغندي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #D8C3A5 33.33%, #D8C3A5 66.66%, #800020 66.66%)",
+      image: "images/nancy-bow1.jpeg"
+    },
+    {
+      name: "أسود عسلي خمري",
+      hex: "linear-gradient(90deg, #222222 33.33%, #C49A6C 33.33%, #C49A6C 66.66%, #7B1E3A 66.66%)",
+      image: "images/nancy-bow2.jpeg"
+    },
+    {
+      name: "أسود كحلي عسلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #C49A6C 66.66%)",
+      image: "images/nancy-bow3.jpeg"
+    },
+    {
+      name: "أسود كحلي بيج",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #D8C3A5 66.66%)",
+      image: "images/nancy-bow4.jpeg"
+    },
+    {
+      name: "أسود عسلي بيج",
+      hex: "linear-gradient(90deg, #222222 33.33%, #C49A6C 33.33%, #C49A6C 66.66%, #D8C3A5 66.66%)",
+      image: "images/nancy-bow5.jpeg"
+    },
+    {
+      name: "أسود كحلي خمري",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #7B1E3A 66.66%)",
+      image: "images/nancy-bow6.jpeg"
+    }
+  ]
+},
+{
+  id: 25,
+  name: "نانسي",
+  category: "بناتي",
+  material: "PVC",
+  price: 1.25,
+  pack: 12,
+  sizes: "31 - 36",
+
+  colors: [
+    {
+      name: "أسود كحلي عسلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #C49A6C 66.66%)",
+      image: "images/nancy1.jpeg"
+    },
+    {
+      name: "أسود برغندي شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #800020 33.33%, #800020 66.66%, #5C3317 66.66%)",
+      image: "images/nancy2.jpeg"
+    },
+    {
+      name: "أسود خمري كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #1E3A8A 66.66%)",
+      image: "images/nancy3.jpeg"
+    },
+    {
+      name: "أسود خمري بيج",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #D8C3A5 66.66%)",
+      image: "images/nancy4.jpeg"
+    },
+    {
+      name: "أسود شوكو كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #5C3317 33.33%, #5C3317 66.66%, #1E3A8A 66.66%)",
+      image: "images/nancy5.jpeg"
+    },
+    {
+      name: "أسود عسلي بيج",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #5C3317 66.66%)",
+      image: "images/nancy6.jpeg"
+    }
+  ]
+},
+{
+  id: 26,
+  name: "نانسي",
+  category: "أطفال",
+  material: "PVC",
+  price: 1.1666,
+  pack: 12,
+  sizes: "25 - 30",
+
+  colors: [
+    {
+      name: "أسود كحلي عسلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #C49A6C 66.66%)",
+      image: "images/nancy1.jpeg"
+    },
+    {
+      name: "أسود برغندي شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #800020 33.33%, #800020 66.66%, #5C3317 66.66%)",
+      image: "images/nancy2.jpeg"
+    },
+    {
+      name: "أسود خمري كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #1E3A8A 66.66%)",
+      image: "images/nancy3.jpeg"
+    },
+    {
+      name: "أسود خمري بيج",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #D8C3A5 66.66%)",
+      image: "images/nancy4.jpeg"
+    },
+    {
+      name: "أسود شوكو كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #5C3317 33.33%, #5C3317 66.66%, #1E3A8A 66.66%)",
+      image: "images/nancy5.jpeg"
+    },
+    {
+      name: "أسود عسلي بيج",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #5C3317 66.66%)",
+      image: "images/nancy6.jpeg"
+    }
+  ]
+},
+{
+  id: 27,
+  name: "سيلين",
+  category: "بناتي",
+  material: "PVC",
+  price: 1.208,
+  pack: 12,
+  sizes: "31 - 36",
+
+  colors: [
+    {
+      name: "أسود شوكو كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #5C3317 33.33%, #5C3317 66.66%, #1E3A8A 66.66%)",
+      image: "images/celine-1.jpeg"
+    }
+  ]
+},
+{
+  id: 28,
+  name: "سيلين",
+  category: "أطفال",
+  material: "PVC",
+  price: 1.083,
+  pack: 12,
+  sizes: "25 - 30",
+
+  colors: [
+    {
+      name: "أسود شوكو كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #5C3317 33.33%, #5C3317 66.66%, #1E3A8A 66.66%)",
+      image: "images/celine-1.jpeg"
+    }
+  ]
+},
+{
+  id: 29,
+  name: "مامي",
+  category: "نسائي",
+  material: "PVC",
+  price: 1.25,
+  pack: 12,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود كحلي شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #5C3317 66.66%)",
+      image: "images/mamy1.jpeg"
+    },
+    {
+      name: "أسود كحلي خمري",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #7B1E3A 66.66%)",
+      image: "images/mamy2.jpeg"
+    },
+    {
+      name: "أسود خمري شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #5C3317 66.66%)",
+      image: "images/mamy3.jpeg"
+    }
+  ]
+},
+{
+  id: 30,
+  name: "روزينا ببيونة",
+  category: "نسائي",
+  material: "PVC",
+  price: 1.4166,
+  pack: 12,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود برغندي شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #800020 33.33%, #800020 66.66%, #5C3317 66.66%)",
+      image: "images/rozina1.jpeg"
+    },
+    {
+      name: "أسود خمري كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #1E3A8A 66.66%)",
+      image: "images/rozina2.jpeg"
+    },
+    {
+      name: "أسود شوكو كحلي",
+      hex: "linear-gradient(90deg, #222222 33.33%, #5C3317 33.33%, #5C3317 66.66%, #1E3A8A 66.66%)",
+      image: "images/rozina3.jpeg"
+    },
+  ]
+},
+{
+  id: 31,
+  name: "هيلين",
+  category: "نسائي",
+  material: "PVC",
+  price: 1.4166,
+  pack: 12,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود كحلي شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #5C3317 66.66%)",
+      image: "images/helen1.jpeg"
+    },
+    {
+      name: "أسود كحلي خمري",
+      hex: "linear-gradient(90deg, #222222 33.33%, #1E3A8A 33.33%, #1E3A8A 66.66%, #7B1E3A 66.66%)",
+      image: "images/helen2.jpeg"
+    },
+    {
+      name: "أسود خمري شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #5C3317 66.66%)",
+      image: "images/helen3.jpeg"
+    }
+  ]
+},
+{
+  id: 32,
+  name: "دارين SY",
+  category: "نسائي",
+  material: "PVC",
+  price: 1.4583,
+  pack: 12,
+  sizes: "37 - 40",
+
+  colors: [
+    {
+      name: "أسود خمري شوكو",
+      hex: "linear-gradient(90deg, #222222 33.33%, #7B1E3A 33.33%, #7B1E3A 66.66%, #5C3317 66.66%)",
+      image: "images/darin-sy1.jpeg"
+    }
+  ]
+},
+];
+
+// =====================================
+// تشغيل المتجر
+// =====================================
+
+let selectedCategory = "الكل";
+
+let cart = [];
+
+try {
+
+  const saved = JSON.parse(
+    localStorage.getItem("jlnarCart") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+
+    saved.forEach(item => {
+
+      const product = products.find(
+        p => p.id === item.id
+      );
+
+      if (!product) return;
+
+      const color = product.colors.find(
+        c => c.name === item.color
+      );
+
+      if (!color) return;
+
+      if (!Number.isSafeInteger(item.quantity) ||
+          item.quantity < 1) return;
+
+      cart.push({
+        key: product.id + "-" + color.name,
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        pack: product.pack,
+        sizes: product.sizes,
+        color: color.name,
+        image: color.image,
+        quantity: item.quantity
+      });
+
+    });
+
+  }
+
+} catch (error) {
+  cart = [];
+}
+
+function saveCart() {
+
+  try {
+    localStorage.setItem(
+      "jlnarCart",
+      JSON.stringify(cart)
+    );
+  } catch (error) {
+    // المتجر يستمر بالعمل إذا تعذر الحفظ
+  }
+
+}
+
+function money(value) {
+  return value.toFixed(2) + " " + currency;
+}
+
+// صورة بديلة إذا لم تتوفر صورة المنتج
+
+function fallbackImage(img) {
+
+  img.onerror = null;
+
+  img.src =
+    "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">' +
+      '<rect width="100%" height="100%" fill="#e8eee9"/>' +
+      '<text x="50%" y="46%" text-anchor="middle" font-size="28" fill="#123d32">JLNAR SHOES</text>' +
+      '<text x="50%" y="60%" text-anchor="middle" font-size="15" fill="#777">PRODUCT IMAGE</text>' +
+      '</svg>'
+    );
+
+}
+
+function setImage(img, path) {
+
+  img.onerror = function() {
+    fallbackImage(this);
+  };
+
+  img.src = path;
+
+}
+
+// =====================================
+// تصنيف المنتجات
+// =====================================
+
+function filterProducts(category, button) {
+
+  selectedCategory = category;
+
+  document.querySelectorAll(".category")
+    .forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+  button.classList.add("active");
+
+  renderProducts();
+
+}
+
+// =====================================
+// عرض المنتجات واختيار الألوان
+// =====================================
+
+function renderProducts() {
+
+  const search = document
+    .getElementById("search")
+    .value.trim().toLowerCase();
+
+  const container =
+    document.getElementById("products");
+
+  container.innerHTML = "";
+
+  const filtered = products.filter(p => {
+
+    const matchCategory =
+      selectedCategory === "الكل" ||
+      p.category === selectedCategory;
+
+    const matchSearch =
+      p.name.toLowerCase().includes(search);
+
+    return matchCategory && matchSearch;
+
+  });
+
+  if (filtered.length === 0) {
+
+    container.textContent =
+      "لا توجد منتجات مطابقة حالياً";
+
+    return;
+
+  }
+
+  filtered.forEach(p => {
+
+    let selectedColor = 0;
+
+    const card = document.createElement("div");
+
+    card.className = "product";
+
+    card.innerHTML = `
+
+      <img alt="${p.name}">
+
+      <h3>${p.name}</h3>
+
+      <p>${p.category} | ${p.material}</p>
+
+      <p>القياسات: ${p.sizes}</p>
+
+      <p>التعبئة: ${p.pack} جوز</p>
+
+      <p class="price">
+        ${money(p.price)} للجوز
+      </p>
+
+      <p class="carton-price">
+        سعر الكرتونة: ${money(p.price * p.pack)}
+      </p>
+
+      <p class="color-name">
+        اللون: ${p.colors[0].name}
+      </p>
+
+      <div class="color-options"></div>
+
+      <button class="add-btn">
+        إضافة كرتونة للسلة
+      </button>
+
+    `;
+
+    const img = card.querySelector("img");
+
+    setImage(img, p.colors[0].image);
+
+    const colorName =
+      card.querySelector(".color-name");
+
+    const colorOptions =
+      card.querySelector(".color-options");
+
+    p.colors.forEach((color, index) => {
+
+      const btn =
+        document.createElement("button");
+
+      btn.className = "color-btn";
+
+      btn.style.backgroundColor = color.hex;
+
+      btn.title = color.name;
+
+      btn.setAttribute("aria-label", color.name);
+
+      btn.setAttribute(
+        "aria-pressed",
+        index === 0 ? "true" : "false"
+      );
+
+      if (index === 0) {
+        btn.classList.add("active");
+      }
+
+      btn.onclick = () => {
+
+        selectedColor = index;
+
+        setImage(img, color.image);
+
+        colorName.textContent =
+          "اللون: " + color.name;
+
+        colorOptions.querySelectorAll("button")
+          .forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+
+        btn.classList.add("active");
+
+        btn.setAttribute("aria-pressed", "true");
+
+      };
+
+      colorOptions.appendChild(btn);
+
+    });
+
+    card.querySelector(".add-btn").onclick =
+      () => addToCart(p.id, selectedColor);
+
+    container.appendChild(card);
+
+  });
+
+}
+
+// =====================================
+// إضافة المنتج واللون إلى السلة
+// =====================================
+
+function addToCart(id, colorIndex) {
+
+  const product = products.find(p => p && p.id === id);
+   if(!product) return;
+
+  const color = product.colors[colorIndex];
+
+  const key = id + "-" + color.name;
+
+  const existing = cart.find(p => p.key === key);
+
+  if (existing) {
+
+    existing.quantity++;
+
+  } else {
+
+    cart.push({
+
+      key: key,
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      pack: product.pack,
+      sizes: product.sizes,
+      color: color.name,
+      image: color.image,
+      quantity: 1
+
+    });
+
+  }
+
+  saveCart();
+
+  renderCart();
+
+  showToast(
+    "تمت إضافة " + product.name +
+    " - " + color.name + " للسلة"
+  );
+
+}
+
+// =====================================
+// إشعار الإضافة
+// =====================================
+
+let toastTimer;
+
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+
+  toast.style.display = "block";
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+
+    toast.style.display = "none";
+
+  }, 2500);
+
+}
+
+// =====================================
+// تعديل الكميات وحذف المنتجات
+// =====================================
+
+function changeQuantity(key, amount) {
+
+  const item = cart.find(p => p.key === key);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+
+    cart = cart.filter(p => p.key !== key);
+
+  }
+
+  saveCart();
+
+  renderCart();
+
+}
+
+function removeItem(key) {
+
+  cart = cart.filter(p => p.key !== key);
+
+  saveCart();
+
+  renderCart();
+
+}
+
+function clearCart() {
+
+  if (cart.length === 0) return;
+
+  if (confirm("هل تريد إفراغ السلة بالكامل؟")) {
+
+    cart = [];
+
+    saveCart();
+
+    renderCart();
+
+  }
+
+}
+
+// =====================================
+// حساب إجمالي الطلبية
+// =====================================
+
+function getTotal() {
+
+  return cart.reduce(
+
+    (sum, p) =>
+      sum + p.price * p.pack * p.quantity,
+
+    0
+
+  );
+
+}
+
+// =====================================
+// عرض سلة المشتريات
+// =====================================
+
+function renderCart() {
+
+  const container =
+    document.getElementById("cartItems");
+
+  container.innerHTML = "";
+
+  if (cart.length === 0) {
+
+    container.textContent = "السلة فارغة حالياً";
+
+  }
+
+  cart.forEach(item => {
+
+    const row = document.createElement("div");
+
+    row.className = "cart-item";
+
+    row.innerHTML = `
+
+      <img alt="${item.name}">
+
+      <div class="cart-details">
+
+        <strong>${item.name}</strong>
+
+        <p>اللون: ${item.color}</p>
+
+        <p>القياسات: ${item.sizes}</p>
+
+        <p>عدد الكراتين: ${item.quantity}</p>
+
+        <p>
+          عدد الأزواج: ${item.quantity * item.pack}
+        </p>
+
+        <p>
+          المجموع:
+          ${money(item.price * item.pack * item.quantity)}
+        </p>
+
+      </div>
+
+      <div class="controls">
+
+        <button class="plus">+</button>
+
+        <strong>${item.quantity}</strong>
+
+        <button class="minus">-</button>
+
+        <button class="remove">حذف</button>
+
+      </div>
+
+    `;
+
+    setImage(row.querySelector("img"), item.image);
+
+    row.querySelector(".plus").onclick =
+      () => changeQuantity(item.key, 1);
+
+    row.querySelector(".minus").onclick =
+      () => changeQuantity(item.key, -1);
+
+    row.querySelector(".remove").onclick =
+      () => removeItem(item.key);
+
+    container.appendChild(row);
+
+  });
+
+  const cartons = cart.reduce(
+    (sum, p) => sum + p.quantity, 0
+  );
+
+  const pairs = cart.reduce(
+    (sum, p) => sum + p.quantity * p.pack, 0
+  );
+
+  document.getElementById("cartCount")
+    .textContent = cartons;
+
+  document.getElementById("total")
+    .textContent = "الإجمالي: " + money(getTotal());
+
+  document.getElementById("cartSummary")
+    .textContent =
+      "عدد الكراتين: " + cartons +
+      " | عدد الأزواج: " + pairs;
+
+}
+
+// =====================================
+// إرسال الطلبية عبر واتساب
+// =====================================
+
+function checkout() {
+
+  if (cart.length === 0) {
+
+    alert("السلة فارغة، أضف منتجات أولاً");
+
+    return;
+
+  }
+
+  const name = document
+    .getElementById("customerName")
+    .value.trim();
+
+  const phone = document
+    .getElementById("customerPhone")
+    .value.trim();
+
+  const city = document
+    .getElementById("customerCity")
+    .value.trim();
+
+  const notes = document
+    .getElementById("customerNotes")
+    .value.trim();
+
+  if (!name || !phone || !city) {
+
+    alert("يرجى تعبئة معلومات التاجر كاملة");
+
+    return;
+
+  }
+
+  if (!/^[1-9]\d{7,14}$/.test(whatsappNumber)) {
+
+    alert("يجب إضافة رقم واتساب الشركة داخل الكود");
+
+    return;
+
+  }
+
+  let message =
+
+    "طلبية جديدة - JLNAR SHOES\n\n" +
+
+    "اسم التاجر: " + name + "\n" +
+
+    "رقم الهاتف: " + phone + "\n" +
+
+    "العنوان: " + city + "\n\n" +
+
+    "تفاصيل الطلبية:\n\n";
+
+  cart.forEach((p, index) => {
+
+    message +=
+
+      (index + 1) + ". الموديل: " + p.name +
+
+      "\nاللون: " + p.color +
+
+      "\nالقياسات: " + p.sizes +
+
+      "\nالتعبئة: " + p.pack + " جوز" +
+
+      "\nعدد الكراتين: " + p.quantity +
+
+      "\nعدد الأزواج: " + (p.pack * p.quantity) +
+
+      "\nسعر الجوز: " + money(p.price) +
+
+      "\nالمجموع: " +
+      money(p.price * p.pack * p.quantity) +
+
+      "\n--------------------\n\n";
+
+  });
+
+  const cartons = cart.reduce(
+    (sum, p) => sum + p.quantity, 0
+  );
+
+  const pairs = cart.reduce(
+    (sum, p) => sum + p.pack * p.quantity, 0
+  );
+
+  message +=
+
+    "إجمالي الكراتين: " + cartons + "\n" +
+
+    "إجمالي الأزواج: " + pairs + "\n" +
+
+    "الإجمالي النهائي: " + money(getTotal());
+
+  if (notes) {
+
+    message += "\n\nملاحظات: " + notes;
+
+  }
+
+  const url =
+
+    "https://wa.me/" + whatsappNumber +
+
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank", "noopener");
+
+}
+
+// تشغيل الموقع
+
+renderProducts();
+
+renderCart();
+
+</script>
+
+</body>
+</html>
